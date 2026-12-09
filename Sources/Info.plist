@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>FrameGen</string>
+    <key>CFBundleDisplayName</key>
+    <string>FrameGen</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.th3-w6rst.FrameGen</string>
+    <key>CFBundleExecutable</key>
+    <string>FrameGen</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>26.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.games</string>
+    <key>LSSupportsGameMode</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>FrameGen shows the video that comes in through the capture card.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>FrameGen plays the audio that comes in through the capture card.</string>
+</dict>
+</plist>

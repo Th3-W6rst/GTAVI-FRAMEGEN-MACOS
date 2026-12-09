@@ -1,0 +1,14 @@
+# Build output (".noindex" keeps Spotlight from listing the dev copy).
+build.noindex/
+
+# Local session notes and agent memory (not part of the project).
+.remember/
+.claude/
+docs/CONTEXTO_ULTIMA_SESSAO.md
+
+# Diagnostics written by --diagnostics.
+*.diag.txt
+*.command
+
+# macOS.
+.DS_Store
