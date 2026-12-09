@@ -231,7 +231,7 @@ The card repeats a frame every few seconds, but only about 44% of the repeats ar
 - On the next suitable game frame that would otherwise receive one generated frame, the delivery queue asks `Reserve.requestExtraFrame(motion:)`. If it returns true, that frame gets two generated frames instead of one. Game motion slows for about 50 ms, and the reserve is back without any repeated image.
 - After a request, `Reserve` ignores the next 4 pulls (`requestSettleRefreshes`), while the extra frame travels to the queue, and the next request needs a fresh evaluation.
 
-The refill is only granted on a **calm** frame (motion below `Reserve.calmMotion` = 900, about five brightness levels of typical difference). The extra frame is generated from another generated frame, and under strong motion such as a camera turn it comes out smeared. Half of all game frames are calm, and after a shortage a calm frame shows up within 1.7 s in 75% of cases.
+The refill is only granted on a **calm** frame (motion below 900, about five brightness levels of typical difference; `Reserve.calmMotion` stores it squared, `900 * 900`, because it is compared against the change strength, just as `motionLimit` is squared before its comparison). The extra frame is generated from another generated frame, and under strong motion such as a camera turn it comes out smeared. Half of all game frames are calm, and after a shortage a calm frame shows up within 1.7 s in 75% of cases.
 
 Excess is trimmed: a mean more than 1.75 above expected, or a mean more than 0.75 above expected for 20 consecutive windows (`windowsBeforeTrim`, 10 s), removes one image from the queue, because every extra image is 17 ms of latency. Waiting 10 s lets the next card repeat use the spare image first. Trimming after 3 s threw away 2.7 images per minute.
 
@@ -253,7 +253,7 @@ The reason is the generator, not the game. Apple's interpolator has no motion ve
 | 7000 | 1.2% |
 | 6000 | 2.8% |
 
-The limit can be changed on the fly with `motion=N` in the command file (see [Diagnostics](#diagnostics)). The refill uses a much stricter limit (`Reserve.calmMotion` = 900), because the extra frame is built from a generated frame.
+The limit can be changed on the fly with `motion=N` in the command file (see [Diagnostics](#diagnostics)). The refill uses a much stricter limit (motion 900, stored squared in `Reserve.calmMotion`), because the extra frame is built from a generated frame.
 
 ## Frame generation
 
