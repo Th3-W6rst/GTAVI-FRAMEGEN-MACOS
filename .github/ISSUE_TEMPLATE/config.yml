@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the docs first
+    url: https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS/tree/main/docs
+    about: Architecture, hardware notes, troubleshooting and the measurements behind each decision.
+  - name: Frequently asked questions
+    url: https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS#faq
+    about: Other games and consoles, why not 120 Hz or 4K, trying it without a capture card.

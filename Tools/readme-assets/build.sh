@@ -7,8 +7,8 @@
 #   Tools/readme-assets/build.sh --clip clip.mov --start 12       # Real footage: a Tools/record-clip.sh recording
 #                                                                 # or a downloaded 30 fps video
 #
-#   --clip FILE       Builds the hero GIF and the generated-frame still from this clip (a 60 fps capture card
-#                     recording or a 30 fps video), and adds gameplay-60.webp (the 60 fps output alone)
+#   --clip FILE       Builds the hero GIF, the generated-frame still and metalfx.png from this clip (a 60 fps
+#                     capture card recording or a 30 fps video)
 #   --start S         Where the footage starts in the clip, in seconds (default: 0)
 #   --frame N         Output frame (output60 number) of the generated frame in the still (default: picked by motion)
 #   --zoom X,Y,W,H    Zoom region of the still, in 1920x1080 pixels (default: where the real frames differ most)
@@ -20,8 +20,9 @@
 #   --metalfx-zoom X,Y  Top-left of the metalfx.png zoom, in 1920x1080 pixels (default: where MetalFX changes most)
 #   --out DIR         Where to write the images (default: docs/assets)
 #
-# Writes hero-30-vs-60.gif, generated-frame.png (generated-frame-synthetic.png for the synthetic scene), cadence.svg, pipeline.svg, latency.svg, and with --clip also
-# gameplay-60.webp and metalfx.png (one frame of the clip at 3840x2160, stretched and through MetalFX).
+# Writes hero-30-vs-60.gif, generated-frame.png (generated-frame-synthetic.png for the synthetic scene), cadence.svg,
+# pipeline.svg, latency.svg, and with --clip also metalfx.png (one frame of the clip at 3840x2160, stretched and
+# through MetalFX) and social-preview.png (the 1280x640 card for the repository's Settings → Social preview).
 # The animations are kept under 9.5 MB, which GitHub renders comfortably: when one comes out
 # larger, it is rebuilt with fewer colours or a lower quality, then fewer frames or a smaller width.
 # Requires macOS 26 or later on Apple Silicon (for the demo), python3 and ffmpeg.
@@ -63,7 +64,7 @@ python="$venv/bin/python"
 mkdir -p "$assets"
 
 if [[ -n "$clip" ]]; then
-    # 4.5 s covers the hero (2.5 s of footage at half speed) and gameplay-60.webp (4 s).
+    # 4.5 s covers the hero (2.5 s of footage at half speed) with room for the still's frame pick.
     echo "Running the interpolation demo on $clip from $start s..."
     "$here/../interpolation-demo/run.sh" --input "$clip" --start "$start" --duration 4.5 --out "$scratch/demo"
 else
@@ -84,17 +85,14 @@ done
 (( size <= 9500000 )) || echo "Warning: ${hero:t} is still above 9.5 MB with the last setting." >&2
 
 if [[ -n "$clip" ]]; then
-    echo "Gameplay animation..."
-    "$python" "$here/gameplay.py" "$scratch/demo"
-fi
-
-if [[ -n "$clip" ]]; then
     # MetalFX: one frame of the clip drawn at 3840x2160 by Tools/upscale-demo, with the app's shaders and scaler.
     echo "MetalFX comparison..."
     ffmpeg -loglevel error -y -ss "${metalfx_at:-$start}" -i "$clip" -frames:v 1 \
         -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2" "$scratch/metalfx-frame.png"
     "$here/../upscale-demo/run.sh" --out "$scratch/upscale" "$scratch/metalfx-frame.png"
     "$python" "$here/metalfx.py" "$scratch/upscale" --footage "$scratch/demo" "${metalfx_options[@]}"
+    echo "Social preview..."
+    "$python" "$here/social.py" "$clip" --at "${metalfx_at:-$start}"
 fi
 
 echo "Charts and diagrams..."

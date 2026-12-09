@@ -1,0 +1,99 @@
+name: Hardware report
+description: Tell us it works or does not work on your Mac, card or game, with the numbers. This is how the measurements grow beyond one machine.
+title: "[Hardware] "
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only one setup has been measured so far (a MacBook Air M4, a MacroSilicon MS2131 card, GTA VI on a PS5). Every other combination helps, **including the ones that work fine** and the ones that fail.
+        Numbers can be read from the info panel (key **I**) or from the diagnostics log. See [docs/HARDWARE.md](https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS/blob/main/docs/HARDWARE.md) for the tested setup.
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - It works
+        - It works with problems
+        - It does not work
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model and chip
+      placeholder: MacBook Pro 14", M3 Pro
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 26.1
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Capture card
+      description: Name as macOS shows it, and the USB speed of the port it is plugged into.
+      placeholder: "Elgato HD60 X, USB 3.0 at 5 Gb/s"
+    validations:
+      required: true
+  - type: input
+    id: card-mode
+    attributes:
+      label: Mode the card delivers
+      description: "From `build.noindex/FrameGen.app/Contents/MacOS/FrameGen --list`, or the info panel."
+      placeholder: 1920x1080 at 60 fps, yuvs
+  - type: input
+    id: source
+    attributes:
+      label: Console and game
+      placeholder: Xbox Series X, Alan Wake 2 in quality mode at 30 fps
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Screen and refresh rate
+      description: Resolution and refresh rate the Mac drives, and whether MetalFX upscaling turned on.
+      placeholder: 4K TV at 60 Hz, MetalFX on
+  - type: input
+    id: generation
+    attributes:
+      label: Generation time per frame (ms)
+      description: Mean generation time from the info panel or the diagnostics log. 12 ms on the MacBook Air M4.
+      placeholder: "12"
+  - type: input
+    id: fps
+    attributes:
+      label: Frames per second shown
+      description: Shown frames per second from the info panel or the log. 60 when everything keeps up.
+      placeholder: "60"
+  - type: input
+    id: delay
+    attributes:
+      label: Arrival-to-screen delay (ms)
+      description: From the info panel or the log, with the reserve (key S) off or on. 93 ms off and 108 ms on, on the MacBook Air M4.
+      placeholder: "93, reserve off"
+  - type: textarea
+    id: notes
+    attributes:
+      label: What you saw
+      description: Stutter, repeated images, smears on fast turns, black flashes, anything else, or "nothing, it looked right".
+  - type: textarea
+    id: log
+    attributes:
+      label: Diagnostics log
+      description: |
+        Optional but very useful: about a minute of play. Attach the file, or paste the lines.
+        ```sh
+        open /Applications/FrameGen.app --args --diagnostics /tmp/frames.txt
+        ```
+      placeholder: Attach frames.txt, or paste a minute of it here.
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot of the info panel
+      description: Press **I** during play and attach a screenshot.

@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run cadence and reserve tests
+        run: ./test.sh
+      - name: Build the app
+        run: SIGN_IDENTITY=- ./build.sh
+      - name: Zip the app and compute its checksum
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          asset="FrameGen-${TAG}-macos-arm64.zip"
+          ditto -c -k --keepParent build.noindex/FrameGen.app "$asset"
+          shasum -a 256 "$asset" > "$asset.sha256"
+          cat "$asset.sha256"
+      - name: Write the release notes
+        run: |
+          cat > release-notes.md <<'NOTES'
+          Play 30 fps console games at 60 fps on a Mac. Needs an Apple Silicon Mac on macOS 26 or later and a USB 3 capture card. See the [README](https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS#readme) for the setup.
+
+          ## Installing
+
+          This app is signed ad hoc and is **not notarized**, so macOS blocks it the first time you open it.
+
+          1. Unzip `FrameGen-*-macos-arm64.zip` and move **FrameGen.app** to `/Applications`.
+          2. Open it once. macOS says it cannot verify the app. Click **Done**.
+          3. Open **System Settings → Privacy & Security**, scroll to the Security section and click **Open Anyway** next to FrameGen (macOS 15 and later), then confirm.
+          4. Allow **camera** and **microphone** access when asked. The capture card appears as both.
+
+          With an ad-hoc signature macOS asks for camera access again after each new version. To check the download, compare `shasum -a 256 FrameGen-*-macos-arm64.zip` with the `.sha256` file.
+
+          Prefer to build it yourself? `./build.sh --install` from a clone does the same without the security prompt.
+          NOTES
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            "FrameGen-${TAG}-macos-arm64.zip" \
+            "FrameGen-${TAG}-macos-arm64.zip.sha256" \
+            --title "FrameGen ${TAG}" \
+            --notes-file release-notes.md \
+            --verify-tag

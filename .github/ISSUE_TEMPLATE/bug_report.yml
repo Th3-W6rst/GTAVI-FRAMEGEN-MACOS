@@ -1,0 +1,84 @@
+name: Bug report
+description: Something looks wrong, stutters or does not work. The diagnostics log makes it possible to fix.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. FrameGen decides everything from the video signal, so the **diagnostics log** is what lets a developer see what happened. Please attach it.
+        If it simply works or does not work on your setup and nothing looks broken, use the **Hardware report** form instead.
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model and chip
+      description: Apple menu → About This Mac.
+      placeholder: MacBook Air M4, 16 GB
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: FrameGen needs macOS 26 or later.
+      placeholder: macOS 26.1
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Capture card
+      description: Name as macOS shows it, and the USB speed of the port it is plugged into (System Information → USB).
+      placeholder: "MacroSilicon MS2131 (\"USB3 Video\"), USB 3.0 at 5 Gb/s, directly on the Mac"
+    validations:
+      required: true
+  - type: input
+    id: card-mode
+    attributes:
+      label: Mode the card delivers
+      description: "Output of `build.noindex/FrameGen.app/Contents/MacOS/FrameGen --list`, or the mode shown in the info panel."
+      placeholder: 1920x1080 at 60 fps, yuvs
+  - type: input
+    id: source
+    attributes:
+      label: Console and game
+      description: Include the console's video output settings (resolution, HDR on or off) and whether the TV is in Game mode.
+      placeholder: PS5, GTA VI at 30 fps, 2160p60, HDR off, TV in Game mode
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you saw, and when it happens (always, every few seconds, only in some scenes).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Diagnostics log
+      description: |
+        Start the app with a log file, reproduce the problem, then quit with Q and attach about a minute of the file around the problem (drag the file here, or paste the lines).
+        ```sh
+        open /Applications/FrameGen.app --args --diagnostics /tmp/frames.txt
+        ```
+        If you built it without installing, use `open build.noindex/FrameGen.app --args --diagnostics /tmp/frames.txt`. Each line is one second, and the format is in [docs/ARCHITECTURE.md](https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS/blob/main/docs/ARCHITECTURE.md#diagnostics).
+      placeholder: Attach frames.txt, or paste a minute of it here.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot of the info panel
+      description: Press **I** while the problem is on screen and attach a screenshot (Shift-Command-3), or a photo of the screen.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Settings changed (keys G, S, E, R, D), other apps running, USB hub or adapter in use, how the Mac connects to the TV.

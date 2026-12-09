@@ -1,9 +1,11 @@
 # Build output (".noindex" keeps Spotlight from listing the dev copy).
 build.noindex/
 
-# Local session notes and agent memory (not part of the project).
+# Local session notes, agent memory and launch drafts (not part of the project).
 .remember/
 .claude/
+.upsync/
+launch/
 docs/CONTEXTO_ULTIMA_SESSAO.md
 
 # Capture card recordings (Tools/record-clip.sh) and interpolation demo output.
