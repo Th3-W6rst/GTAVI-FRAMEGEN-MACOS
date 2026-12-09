@@ -18,6 +18,10 @@
 
 ## Quick start
 
+**[Download FrameGen for Mac](https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS/releases/latest)**, unzip it and move **FrameGen.app** to Applications. It is not notarized, so the first time macOS blocks it: open **System Settings → Privacy & Security** and click **Open Anyway**.
+
+Or build it from source, with no security prompt:
+
 ```sh
 git clone https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS.git
 cd GTAVI-FRAMEGEN-MACOS
@@ -29,7 +33,7 @@ Connect the console to the capture card and the card to a USB 3 port, then open 
 > [!IMPORTANT]
 > Set the console to 1080p or 4K at 60 Hz with **HDR off** (the card is 8-bit), and put the TV input in **Game mode**: outside it the TV adds tens of milliseconds of its own.
 
-**Needs:** An Apple Silicon Mac on macOS 26 or later, Xcode Command Line Tools, a UVC capture card that delivers 1080p at 60 fps over USB 3, a 30 fps source over HDMI and a 60 Hz or faster screen. Tested on a MacBook Air M4 with a MacroSilicon MS2131 card and GTA VI on a PS5 ([hardware notes](docs/HARDWARE.md)).
+**Needs:** An Apple Silicon Mac on macOS 26 or later, a UVC capture card that delivers 1080p at 60 fps over USB 3, a 30 fps source over HDMI and a 60 Hz or faster screen (Xcode Command Line Tools only to build from source). Tested on a MacBook Air M4 with a MacroSilicon MS2131 card and GTA VI on a PS5 ([hardware notes](docs/HARDWARE.md)).
 
 <details>
 <summary><b>Keys</b></summary>
@@ -148,7 +152,7 @@ The format is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#diagnostics).
 - [ ] Measure the delay end to end with a 240 fps camera, and delay the sound to match.
 - [ ] Bring draw-to-screen from 49 ms to 33 ms.
 - [ ] Equal steps below 30 fps.
-- [ ] A signed download, so players do not have to build.
+- [ ] A notarized download, so macOS opens it without the security prompt.
 
 ## Contributing
 
