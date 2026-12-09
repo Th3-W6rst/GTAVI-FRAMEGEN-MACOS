@@ -16,16 +16,20 @@
 #                     60 fps clip, a 30 fps video otherwise)
 #   --no-timing       Leaves the measured interpolation time out of the captions (use it when the Mac was busy:
 #                     other load inflates the time, and the caption would mislead)
+#   --metalfx-at S    Clip time, in seconds, of the frame shown in metalfx.png (default: --start)
+#   --metalfx-zoom X,Y  Top-left of the metalfx.png zoom, in 1920x1080 pixels (default: where MetalFX changes most)
 #   --out DIR         Where to write the images (default: docs/assets)
 #
-# Writes hero-30-vs-60.gif, generated-frame.png (generated-frame-synthetic.png for the synthetic scene), cadence.png, pipeline.svg, latency.svg, and with --clip also
-# gameplay-60.webp. The animations are kept under 9.5 MB, which GitHub renders comfortably: when one comes out
+# Writes hero-30-vs-60.gif, generated-frame.png (generated-frame-synthetic.png for the synthetic scene), cadence.svg, pipeline.svg, latency.svg, and with --clip also
+# gameplay-60.webp and metalfx.png (one frame of the clip at 3840x2160, stretched and through MetalFX).
+# The animations are kept under 9.5 MB, which GitHub renders comfortably: when one comes out
 # larger, it is rebuilt with fewer colours or a lower quality, then fewer frames or a smaller width.
 # Requires macOS 26 or later on Apple Silicon (for the demo), python3 and ffmpeg.
 set -euo pipefail
 here="${0:A:h}"
 assets="${here:h:h}/docs/assets"
 clip="" start=0 still_options=()
+metalfx_at="" metalfx_options=()
 while (( $# )); do
     case "$1" in
         --clip) clip="${2:A}"; shift ;;
@@ -34,12 +38,17 @@ while (( $# )); do
         --zoom) still_options+=(--zoom "$2"); shift ;;
         --caption) export README_SOURCE_CAPTION="$2"; shift ;;
         --no-timing) export README_NO_TIMING=1 ;;
+        --metalfx-at) metalfx_at="$2"; shift ;;
+        --metalfx-zoom) metalfx_options+=(--zoom "$2"); shift ;;
         --out) assets="${2:A}"; shift ;;
-        -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown argument: $1. Use --help." >&2; exit 2 ;;
     esac
     shift
 done
+if [[ -z "$clip" ]] && [[ -n "$metalfx_at" || ${#metalfx_options[@]} -gt 0 ]]; then
+    echo "--metalfx-at and --metalfx-zoom need --clip: metalfx.png is only built from a clip." >&2; exit 2
+fi
 export README_ASSETS_DIR="$assets"
 scratch="$(mktemp -d "${TMPDIR:-/tmp}/readme-assets.XXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
@@ -77,6 +86,15 @@ done
 if [[ -n "$clip" ]]; then
     echo "Gameplay animation..."
     "$python" "$here/gameplay.py" "$scratch/demo"
+fi
+
+if [[ -n "$clip" ]]; then
+    # MetalFX: one frame of the clip drawn at 3840x2160 by Tools/upscale-demo, with the app's shaders and scaler.
+    echo "MetalFX comparison..."
+    ffmpeg -loglevel error -y -ss "${metalfx_at:-$start}" -i "$clip" -frames:v 1 \
+        -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2" "$scratch/metalfx-frame.png"
+    "$here/../upscale-demo/run.sh" --out "$scratch/upscale" "$scratch/metalfx-frame.png"
+    "$python" "$here/metalfx.py" "$scratch/upscale" --footage "$scratch/demo" "${metalfx_options[@]}"
 fi
 
 echo "Charts and diagrams..."

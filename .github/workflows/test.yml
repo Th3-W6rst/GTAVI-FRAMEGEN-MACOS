@@ -15,3 +15,5 @@ jobs:
         run: SIGN_IDENTITY=- ./build.sh
       - name: Build the interpolation demo (it compiles the app's sources)
         run: Tools/interpolation-demo/run.sh --build-only
+      - name: Build the upscale demo
+        run: Tools/upscale-demo/run.sh --build-only

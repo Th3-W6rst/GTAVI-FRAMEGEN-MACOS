@@ -1,45 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 566" width="1600" height="566" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>*{animation:12.6s cubic-bezier(0.16,1,0.3,1) infinite}.play{animation-name:out;animation-timing-function:ease-in}@keyframes k0{0%,4.76%{transform:scaleX(0)}8.73%,100%{transform:scaleX(1)}}@keyframes k1{0%,6.75%{opacity:0}9.92%,100%{opacity:1}}@keyframes k2{0%,4.76%{opacity:0}7.94%,100%{opacity:1}}@keyframes k3{0%,8.73%{transform:scaleX(0)}14.03%,100%{transform:scaleX(1)}}@keyframes k4{0%,11.38%{opacity:0}14.56%,100%{opacity:1}}@keyframes k5{0%,8.73%{opacity:0}11.9%,100%{opacity:1}}@keyframes k6{0%,14.03%{transform:scaleX(0)}17.84%,100%{transform:scaleX(1)}}@keyframes k7{0%,15.94%{opacity:0}19.11%,100%{opacity:1}}@keyframes k8{0%,14.03%{opacity:0}17.21%,100%{opacity:1}}@keyframes k9{0%,17.84%{transform:scaleX(0)}33.4%,100%{transform:scaleX(1)}}@keyframes k10{0%,25.62%{opacity:0}28.79%,100%{opacity:1}}@keyframes k11{0%,17.84%{opacity:0}21.02%,100%{opacity:1}}@keyframes k12{0%,33.4%{opacity:0}36.57%,100%{opacity:1}}@keyframes k13{0%,34.29%{opacity:0;transform:translateX(-14px)}39.84%,100%{opacity:1;transform:translateX(0)}}@keyframes k14{0%,4.76%{transform:scaleX(0)}8.73%,100%{transform:scaleX(1)}}@keyframes k15{0%,6.75%{opacity:0}9.92%,100%{opacity:1}}@keyframes k16{0%,8.73%{transform:scaleX(0)}14.03%,100%{transform:scaleX(1)}}@keyframes k17{0%,11.38%{opacity:0}14.56%,100%{opacity:1}}@keyframes k18{0%,14.03%{transform:scaleX(0)}19.33%,100%{transform:scaleX(1)}}@keyframes k19{0%,16.68%{opacity:0}19.86%,100%{opacity:1}}@keyframes k20{0%,14.03%{opacity:0}17.21%,100%{opacity:1}}@keyframes k21{0%,19.33%{transform:scaleX(0)}23.14%,100%{transform:scaleX(1)}}@keyframes k22{0%,21.24%{opacity:0}24.41%,100%{opacity:1}}@keyframes k23{0%,23.14%{transform:scaleX(0)}38.7%,100%{transform:scaleX(1)}}@keyframes k24{0%,30.92%{opacity:0}34.1%,100%{opacity:1}}@keyframes k25{0%,38.7%{opacity:0}41.87%,100%{opacity:1}}@keyframes k26{0%,39.05%{opacity:0;transform:translateX(-14px)}44.6%,100%{opacity:1;transform:translateX(0)}}.o0{transform-box:fill-box;transform-origin:0 50%}@keyframes out{0%,96.03%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#CC9125"/><line x1="0" y1="0" x2="0" y2="8" stroke="#0E0C15" stroke-width="3" stroke-opacity="0.3"/></pattern></defs>
 <rect width="1600" height="566" rx="18" fill="#0E0C15"/>
-<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#CC9125"/><line x1="0" y1="0" x2="0" y2="8" stroke="#0E0C15" stroke-width="3" stroke-opacity="0.3"/></pattern></defs>
 <text x="28" y="52" font-size="26" font-weight="600" fill="#ECE8F4">Latency budget, from frame arrival to light on the screen</text>
 <text x="28" y="84" font-size="15" fill="#9C95AE">Measured on a MacBook Air M4 with the Metal drawing path. Each real frame waits for its generated predecessor to be shown first.</text>
+<g class="play">
 <text x="28" y="187.0" font-size="17" font-weight="600" fill="#ECE8F4">Reserve off</text>
 <text x="28" y="209.0" font-size="14" fill="#9C95AE">Default</text>
-<rect x="251" y="164" width="125.49999999999999" height="54" rx="6" fill="#16A6C8"/>
+<rect x="251" y="164" width="125.49999999999999" height="54" rx="6" fill="#16A6C8" class="o0" style="animation-name:k0"/>
+<g style="animation-name:k1">
 <text x="313.75" y="197.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">12.5</text>
-<line x1="252" y1="160" x2="252" y2="140" stroke="#9C95AE" stroke-width="1.2"/>
-<text x="259" y="151" font-size="14" fill="#9C95AE">Interpolation</text>
-<rect x="378.5" y="164" width="168.33999999999997" height="54" rx="6" fill="#EE4E9B"/>
+</g>
+<g style="animation-name:k2"><line x1="252" y1="160" x2="252" y2="140" stroke="#9C95AE" stroke-width="1.2"/>
+<text x="259" y="151" font-size="14" fill="#9C95AE">Interpolation</text></g>
+<rect x="378.5" y="164" width="168.33999999999997" height="54" rx="6" fill="#EE4E9B" class="o0" style="animation-name:k3"/>
+<g style="animation-name:k4">
 <text x="462.66999999999996" y="197.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">16.7</text>
-<line x1="379.5" y1="160" x2="379.5" y2="116" stroke="#9C95AE" stroke-width="1.2"/>
-<text x="386.5" y="127" font-size="14" fill="#9C95AE">Real frame held behind the generated one</text>
-<rect x="548.8399999999999" y="164" width="120.39999999999999" height="54" rx="6" fill="#5E5873"/>
+</g>
+<g style="animation-name:k5"><line x1="379.5" y1="160" x2="379.5" y2="116" stroke="#9C95AE" stroke-width="1.2"/>
+<text x="386.5" y="127" font-size="14" fill="#9C95AE">Real frame held behind the generated one</text></g>
+<rect x="548.8399999999999" y="164" width="120.39999999999999" height="54" rx="6" fill="#5E5873" class="o0" style="animation-name:k6"/>
+<g style="animation-name:k7">
 <text x="609.04" y="197.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">~12</text>
-<line x1="549.8399999999999" y1="160" x2="549.8399999999999" y2="140" stroke="#9C95AE" stroke-width="1.2"/>
-<text x="556.8399999999999" y="151" font-size="14" fill="#9C95AE">Wait for vsync</text>
-<rect x="671.2399999999999" y="164" width="497.79999999999995" height="54" rx="6" fill="#8C7AE6"/>
+</g>
+<g style="animation-name:k8"><line x1="549.8399999999999" y1="160" x2="549.8399999999999" y2="140" stroke="#9C95AE" stroke-width="1.2"/>
+<text x="556.8399999999999" y="151" font-size="14" fill="#9C95AE">Wait for vsync</text></g>
+<rect x="671.2399999999999" y="164" width="497.79999999999995" height="54" rx="6" fill="#8C7AE6" class="o0" style="animation-name:k9"/>
+<g style="animation-name:k10">
 <text x="920.1399999999999" y="197.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">49</text>
-<line x1="672.2399999999999" y1="160" x2="672.2399999999999" y2="116" stroke="#9C95AE" stroke-width="1.2"/>
-<text x="679.2399999999999" y="127" font-size="14" fill="#9C95AE">Draw to glass</text>
-<rect x="1171.04" y="164" width="26.559999999999945" height="54" rx="4" fill="none" stroke="#9C95AE" stroke-dasharray="3 3"/>
-<text x="1216.6" y="200.0" font-size="26" font-weight="700" fill="#ECE8F4">93 ms</text>
+</g>
+<g style="animation-name:k11"><line x1="672.2399999999999" y1="160" x2="672.2399999999999" y2="116" stroke="#9C95AE" stroke-width="1.2"/>
+<text x="679.2399999999999" y="127" font-size="14" fill="#9C95AE">Draw to glass</text></g>
+<rect x="1171.04" y="164" width="26.559999999999945" height="54" rx="4" fill="none" stroke="#9C95AE" stroke-dasharray="3 3" style="animation-name:k12"/>
+<text x="1216.6" y="200.0" font-size="26" font-weight="700" fill="#ECE8F4" style="animation-name:k13">93 ms</text>
 <text x="28" y="323.0" font-size="17" font-weight="600" fill="#ECE8F4">Reserve on</text>
 <text x="28" y="345.0" font-size="14" fill="#9C95AE">Smoother when frames run late</text>
-<rect x="251" y="300" width="125.49999999999999" height="54" rx="6" fill="#16A6C8"/>
+<rect x="251" y="300" width="125.49999999999999" height="54" rx="6" fill="#16A6C8" class="o0" style="animation-name:k14"/>
+<g style="animation-name:k15">
 <text x="313.75" y="333.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">12.5</text>
-<rect x="378.5" y="300" width="168.33999999999997" height="54" rx="6" fill="#EE4E9B"/>
+</g>
+<rect x="378.5" y="300" width="168.33999999999997" height="54" rx="6" fill="#EE4E9B" class="o0" style="animation-name:k16"/>
+<g style="animation-name:k17">
 <text x="462.66999999999996" y="333.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">16.7</text>
-<rect x="548.8399999999999" y="300" width="168.33999999999997" height="54" rx="6" fill="url(#hatch)"/>
+</g>
+<rect x="548.8399999999999" y="300" width="168.33999999999997" height="54" rx="6" fill="url(#hatch)" class="o0" style="animation-name:k18"/>
+<g style="animation-name:k19">
 <rect x="607.0099999999999" y="314.0" width="52" height="26" rx="13" fill="#0E0C15" fill-opacity="0.75"/>
 <text x="633.0099999999999" y="333.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">16.7</text>
-<line x1="549.8399999999999" y1="296" x2="549.8399999999999" y2="276" stroke="#9C95AE" stroke-width="1.2"/>
-<text x="556.8399999999999" y="287" font-size="14" fill="#9C95AE">Optional reserve</text>
-<rect x="719.1799999999998" y="300" width="120.39999999999999" height="54" rx="6" fill="#5E5873"/>
+</g>
+<g style="animation-name:k20"><line x1="549.8399999999999" y1="296" x2="549.8399999999999" y2="276" stroke="#9C95AE" stroke-width="1.2"/>
+<text x="556.8399999999999" y="287" font-size="14" fill="#9C95AE">Optional reserve</text></g>
+<rect x="719.1799999999998" y="300" width="120.39999999999999" height="54" rx="6" fill="#5E5873" class="o0" style="animation-name:k21"/>
+<g style="animation-name:k22">
 <text x="779.3799999999999" y="333.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">~12</text>
-<rect x="841.5799999999998" y="300" width="497.79999999999995" height="54" rx="6" fill="#8C7AE6"/>
+</g>
+<rect x="841.5799999999998" y="300" width="497.79999999999995" height="54" rx="6" fill="#8C7AE6" class="o0" style="animation-name:k23"/>
+<g style="animation-name:k24">
 <text x="1090.4799999999998" y="333.0" font-size="16" font-weight="600" fill="#ECE8F4" text-anchor="middle">49</text>
-<rect x="1341.3799999999997" y="300" width="9.220000000000255" height="54" rx="4" fill="none" stroke="#9C95AE" stroke-dasharray="3 3"/>
-<text x="1369.6" y="336.0" font-size="26" font-weight="700" fill="#ECE8F4">108 ms</text>
+</g>
+<rect x="1341.3799999999997" y="300" width="9.220000000000255" height="54" rx="4" fill="none" stroke="#9C95AE" stroke-dasharray="3 3" style="animation-name:k25"/>
+<text x="1369.6" y="336.0" font-size="26" font-weight="700" fill="#ECE8F4" style="animation-name:k26">108 ms</text>
+</g>
 <line x1="250.0" y1="114" x2="250.0" y2="378" stroke="#2A2638" stroke-width="1"/>
 <text x="250.0" y="394" font-size="13" fill="#9C95AE" text-anchor="middle">0 ms</text>
 <line x1="352.0" y1="372" x2="352.0" y2="378" stroke="#2A2638" stroke-width="1"/>
@@ -64,6 +84,7 @@
 <text x="1270.0" y="394" font-size="13" fill="#9C95AE" text-anchor="middle">100 ms</text>
 <line x1="1372.0" y1="372" x2="1372.0" y2="378" stroke="#2A2638" stroke-width="1"/>
 <text x="1372.0" y="394" font-size="13" fill="#9C95AE" text-anchor="middle">110 ms</text>
+<text x="1572" y="394" font-size="13" fill="#9C95AE" text-anchor="end">Animation slowed 40x</text>
 <rect x="28" y="452" width="1544" height="74" rx="12" fill="#17141F" stroke="#2A2638"/>
 <text x="48" y="478" font-size="15" font-weight="600" fill="#ECE8F4">Before arrival, not in the bars</text>
 <text x="48" y="504" font-size="14" fill="#9C95AE">USB transfer and conversion take 19 to 20 ms before a frame reaches the app. The capture card itself measures about 41.6 ms from HDMI input to the app (MS2131 firmware).</text>

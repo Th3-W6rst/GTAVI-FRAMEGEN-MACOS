@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 636" width="1600" height="636" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>*{animation:13.9s cubic-bezier(0.16,1,0.3,1) infinite}.play{animation-name:out;animation-timing-function:ease-in}@keyframes k0{0%,4.32%{opacity:0}5.4%{opacity:1}7.55%{opacity:1}13.67%,100%{opacity:0}}@keyframes k1{0%,6.12%{opacity:0}7.19%{opacity:1}9.35%{opacity:1}15.47%,100%{opacity:0}}@keyframes k2{0%,7.91%{opacity:0}8.99%{opacity:1}11.15%{opacity:1}17.27%,100%{opacity:0}}@keyframes k3{0%,9.71%{opacity:0}10.79%{opacity:1}12.95%{opacity:1}19.06%,100%{opacity:0}}@keyframes k4{0%,11.51%{opacity:0}12.59%{opacity:1}14.75%{opacity:1}20.86%,100%{opacity:0}}@keyframes k5{0%,17.7%{opacity:0}18.78%{opacity:1}20.94%{opacity:1}27.05%,100%{opacity:0}}@keyframes k6{0%,4.32%{opacity:0;transform:scale(.6)}7.91%,100%{opacity:1;transform:scale(1)}}@keyframes k7{0%,6.71%{opacity:0;transform:scale(.6)}10.31%,100%{opacity:1;transform:scale(1)}}@keyframes k8{0%,6.71%{opacity:0;transform:scale(.6)}9.59%{opacity:1;transform:scale(1)}10.31%{opacity:1;transform:scale(1)}14.63%,100%{opacity:0;transform:scale(1)}}@keyframes k9{0%,9.11%{opacity:0;transform:scale(.6)}12.71%,100%{opacity:1;transform:scale(1)}}@keyframes k10{0%,11.51%{opacity:0;transform:scale(.6)}15.11%,100%{opacity:1;transform:scale(1)}}@keyframes k11{0%,11.51%{opacity:0;transform:scale(.6)}14.39%{opacity:1;transform:scale(1)}15.11%{opacity:1;transform:scale(1)}19.42%,100%{opacity:0;transform:scale(1)}}@keyframes k12{0%,13.91%{opacity:0;transform:scale(.6)}17.51%,100%{opacity:1;transform:scale(1)}}@keyframes k13{0%,16.31%{opacity:0;transform:scale(.6)}19.9%,100%{opacity:1;transform:scale(1)}}@keyframes k14{0%,16.31%{opacity:0;transform:scale(.6)}19.18%{opacity:1;transform:scale(1)}19.9%{opacity:1;transform:scale(1)}24.22%,100%{opacity:0;transform:scale(1)}}@keyframes k15{0%,18.71%{opacity:0;transform:scale(.6)}22.3%,100%{opacity:1;transform:scale(1)}}@keyframes k16{0%,21.1%{opacity:0;transform:scale(.6)}24.7%,100%{opacity:1;transform:scale(1)}}@keyframes k17{0%,21.1%{opacity:0;transform:scale(.6)}23.98%{opacity:1;transform:scale(1)}24.7%{opacity:1;transform:scale(1)}29.02%,100%{opacity:0;transform:scale(1)}}@keyframes k18{0%,23.5%{opacity:0;transform:scale(.6)}27.1%,100%{opacity:1;transform:scale(1)}}@keyframes k19{0%,25.9%{opacity:0;transform:scale(.6)}29.5%,100%{opacity:1;transform:scale(1)}}@keyframes k20{0%,25.9%{opacity:0;transform:scale(.6)}28.78%{opacity:1;transform:scale(1)}29.5%{opacity:1;transform:scale(1)}33.81%,100%{opacity:0;transform:scale(1)}}@keyframes k21{0%,28.3%{opacity:0;transform:scale(.6)}31.89%,100%{opacity:1;transform:scale(1)}}@keyframes k22{0%,30.7%{opacity:0;transform:scale(.6)}34.29%,100%{opacity:1;transform:scale(1)}}@keyframes k23{0%,30.7%{opacity:0;transform:scale(.6)}33.57%{opacity:1;transform:scale(1)}34.29%{opacity:1;transform:scale(1)}38.61%,100%{opacity:0;transform:scale(1)}}@keyframes k24{0%,33.09%{opacity:0;transform:scale(.6)}36.69%,100%{opacity:1;transform:scale(1)}}@keyframes k25{0%,35.49%{opacity:0;transform:scale(.6)}39.09%,100%{opacity:1;transform:scale(1)}}@keyframes k26{0%,35.49%{opacity:0;transform:scale(.6)}38.37%{opacity:1;transform:scale(1)}39.09%{opacity:1;transform:scale(1)}43.41%,100%{opacity:0;transform:scale(1)}}@keyframes k27{0%,17.7%{opacity:0;transform:scale(.6)}21.29%,100%{opacity:1;transform:scale(1)}}@keyframes k28{0%,20.1%{opacity:0;transform:scale(.6)}23.69%,100%{opacity:1;transform:scale(1)}}@keyframes k29{0%,22.49%{opacity:0;transform:scale(.6)}26.09%,100%{opacity:1;transform:scale(1)}}@keyframes k30{0%,24.89%{opacity:0;transform:scale(.6)}28.49%,100%{opacity:1;transform:scale(1)}}@keyframes k31{0%,27.29%{opacity:0;transform:scale(.6)}30.89%,100%{opacity:1;transform:scale(1)}}@keyframes k32{0%,29.69%{opacity:0;transform:scale(.6)}33.29%,100%{opacity:1;transform:scale(1)}}@keyframes k33{0%,32.09%{opacity:0;transform:scale(.6)}35.68%,100%{opacity:1;transform:scale(1)}}@keyframes k34{0%,34.48%{opacity:0;transform:scale(.6)}38.08%,100%{opacity:1;transform:scale(1)}}@keyframes k35{0%,36.88%{opacity:0;transform:scale(.6)}40.48%,100%{opacity:1;transform:scale(1)}}@keyframes k36{0%,39.28%{opacity:0;transform:scale(.6)}42.88%,100%{opacity:1;transform:scale(1)}}@keyframes k37{0%,41.68%{opacity:0;transform:scale(.6)}45.28%,100%{opacity:1;transform:scale(1)}}@keyframes k38{0%,44.08%{opacity:0;transform:scale(.6)}47.67%,100%{opacity:1;transform:scale(1)}}@keyframes k39{0%,17.7%{opacity:0}22.01%,100%{opacity:1}}@keyframes k40{0%,2.16%{opacity:0;transform:translateX(0)}4.32%{opacity:.55;transform:translateX(0)}46.47%{opacity:.55;transform:translateX(1019.6px)}49.35%,100%{opacity:0;transform:translateX(1019.6px)}}.o0{transform-box:fill-box;transform-origin:50% 50%}@keyframes out{0%,96.4%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9C95AE"/></marker></defs>
 <rect width="1600" height="636" rx="18" fill="#0E0C15"/>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9C95AE"/></marker></defs>
 <text x="28" y="52" font-size="26" font-weight="600" fill="#ECE8F4">From the capture card to the screen</text>
 <text x="28" y="84" font-size="15" fill="#9C95AE">Each stage runs on its own queue, so a slow step never blocks capture. Times are measured on a MacBook Air M4.</text>
 <rect x="28" y="120" width="232" height="178" rx="14" fill="#17141F" stroke="#2A2638"/>
+<rect x="28" y="120" width="232" height="178" rx="14" fill="#ECE8F4" fill-opacity="0.07" stroke="#ECE8F4" stroke-width="2" opacity="0" style="animation-name:k0"/>
 <rect x="48" y="142" width="28" height="5" rx="2.5" fill="#9C95AE"/>
 <text x="48" y="178" font-size="19" font-weight="600" fill="#ECE8F4">Capture card</text>
 <text x="48" y="206" font-size="15" fill="#ECE8F4">USB, 1080p at 60 Hz</text>
@@ -11,6 +12,7 @@
 <text x="48" y="259" font-size="14" fill="#9C95AE">Arrives as 420v</text>
 <line x1="264" y1="209.0" x2="288" y2="209.0" stroke="#9C95AE" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="292" y="120" width="232" height="178" rx="14" fill="#17141F" stroke="#2A2638"/>
+<rect x="292" y="120" width="232" height="178" rx="14" fill="#EE4E9B" fill-opacity="0.07" stroke="#EE4E9B" stroke-width="2" opacity="0" style="animation-name:k1"/>
 <rect x="312" y="142" width="28" height="5" rx="2.5" fill="#EE4E9B"/>
 <text x="312" y="178" font-size="19" font-weight="600" fill="#ECE8F4">Capture queue</text>
 <text x="312" y="206" font-size="15" fill="#ECE8F4">Classify every frame</text>
@@ -18,6 +20,7 @@
 <text x="312" y="259" font-size="14" fill="#9C95AE">change vs the noise floor</text>
 <line x1="528" y1="209.0" x2="552" y2="209.0" stroke="#9C95AE" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="556" y="120" width="232" height="178" rx="14" fill="#17141F" stroke="#2A2638"/>
+<rect x="556" y="120" width="232" height="178" rx="14" fill="#16A6C8" fill-opacity="0.07" stroke="#16A6C8" stroke-width="2" opacity="0" style="animation-name:k2"/>
 <rect x="576" y="142" width="28" height="5" rx="2.5" fill="#16A6C8"/>
 <text x="576" y="178" font-size="19" font-weight="600" fill="#ECE8F4">Delivery queue</text>
 <text x="576" y="206" font-size="15" fill="#ECE8F4">Interpolate the middle</text>
@@ -27,6 +30,7 @@
 <text x="732" y="151" font-size="13" font-weight="600" fill="#ECE8F4" text-anchor="middle">~12 ms</text>
 <line x1="792" y1="209.0" x2="816" y2="209.0" stroke="#9C95AE" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="820" y="120" width="232" height="178" rx="14" fill="#17141F" stroke="#2A2638"/>
+<rect x="820" y="120" width="232" height="178" rx="14" fill="#CC9125" fill-opacity="0.07" stroke="#CC9125" stroke-width="2" opacity="0" style="animation-name:k3"/>
 <rect x="840" y="142" width="28" height="5" rx="2.5" fill="#CC9125"/>
 <text x="840" y="178" font-size="19" font-weight="600" fill="#ECE8F4">Display queue</text>
 <text x="840" y="206" font-size="15" fill="#ECE8F4">Generated, then real</text>
@@ -36,6 +40,7 @@
 <text x="996" y="151" font-size="13" font-weight="600" fill="#ECE8F4" text-anchor="middle">+16.7 ms</text>
 <line x1="1056" y1="209.0" x2="1080" y2="209.0" stroke="#9C95AE" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="1084" y="120" width="232" height="178" rx="14" fill="#17141F" stroke="#2A2638"/>
+<rect x="1084" y="120" width="232" height="178" rx="14" fill="#ECE8F4" fill-opacity="0.07" stroke="#ECE8F4" stroke-width="2" opacity="0" style="animation-name:k4"/>
 <rect x="1104" y="142" width="28" height="5" rx="2.5" fill="#9C95AE"/>
 <text x="1104" y="178" font-size="19" font-weight="600" fill="#ECE8F4">CAMetalDisplayLink</text>
 <text x="1104" y="206" font-size="15" fill="#ECE8F4">Draw on vsync</text>
@@ -43,70 +48,58 @@
 <text x="1104" y="259" font-size="14" fill="#9C95AE">the panel resolution</text>
 <line x1="1320" y1="209.0" x2="1344" y2="209.0" stroke="#9C95AE" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="1348" y="120" width="232" height="178" rx="14" fill="#17141F" stroke="#2A2638"/>
+<rect x="1348" y="120" width="232" height="178" rx="14" fill="#ECE8F4" fill-opacity="0.07" stroke="#ECE8F4" stroke-width="2" opacity="0" style="animation-name:k5"/>
 <rect x="1368" y="142" width="28" height="5" rx="2.5" fill="#9C95AE"/>
 <text x="1368" y="178" font-size="19" font-weight="600" fill="#ECE8F4">Screen</text>
 <text x="1368" y="206" font-size="15" fill="#ECE8F4">60 frames per second</text>
 <text x="1368" y="238" font-size="14" fill="#9C95AE">Every second frame</text>
 <text x="1368" y="259" font-size="14" fill="#9C95AE">is generated</text>
+<g class="play">
 <text x="28" y="380" font-size="16" font-weight="600" fill="#ECE8F4">Arrives from the card</text>
 <text x="28" y="400" font-size="13" fill="#9C95AE">60 Hz, game at 30 fps</text>
-<rect x="250" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="276.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">A</text>
-<rect x="308" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
-<text x="334.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">A</text>
-<rect x="366" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="392.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">B</text>
-<rect x="424" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
-<text x="450.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">B</text>
-<rect x="482" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="508.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">C</text>
-<rect x="540" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
-<text x="566.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">C</text>
-<rect x="598" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="624.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">D</text>
-<rect x="656" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
-<text x="682.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">D</text>
-<rect x="714" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="740.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">E</text>
-<rect x="772" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
-<text x="798.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">E</text>
-<rect x="830" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="856.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">F</text>
-<rect x="888" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
-<text x="914.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">F</text>
-<rect x="946" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="972.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">G</text>
-<rect x="1004" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
-<text x="1030.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">G</text>
+<g class="o0" style="animation-name:k6"><rect x="250" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="276.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">A</text></g>
+<g class="o0" style="animation-name:k7"><rect x="308" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/><text x="334.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">A</text></g>
+<g opacity="0" class="o0" style="animation-name:k8"><rect x="308" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="334.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">A</text></g>
+<g class="o0" style="animation-name:k9"><rect x="366" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="392.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">B</text></g>
+<g class="o0" style="animation-name:k10"><rect x="424" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/><text x="450.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">B</text></g>
+<g opacity="0" class="o0" style="animation-name:k11"><rect x="424" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="450.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">B</text></g>
+<g class="o0" style="animation-name:k12"><rect x="482" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="508.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">C</text></g>
+<g class="o0" style="animation-name:k13"><rect x="540" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/><text x="566.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">C</text></g>
+<g opacity="0" class="o0" style="animation-name:k14"><rect x="540" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="566.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">C</text></g>
+<g class="o0" style="animation-name:k15"><rect x="598" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="624.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">D</text></g>
+<g class="o0" style="animation-name:k16"><rect x="656" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/><text x="682.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">D</text></g>
+<g opacity="0" class="o0" style="animation-name:k17"><rect x="656" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="682.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">D</text></g>
+<g class="o0" style="animation-name:k18"><rect x="714" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="740.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">E</text></g>
+<g class="o0" style="animation-name:k19"><rect x="772" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/><text x="798.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">E</text></g>
+<g opacity="0" class="o0" style="animation-name:k20"><rect x="772" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="798.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">E</text></g>
+<g class="o0" style="animation-name:k21"><rect x="830" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="856.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">F</text></g>
+<g class="o0" style="animation-name:k22"><rect x="888" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/><text x="914.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">F</text></g>
+<g opacity="0" class="o0" style="animation-name:k23"><rect x="888" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="914.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">F</text></g>
+<g class="o0" style="animation-name:k24"><rect x="946" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="972.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">G</text></g>
+<g class="o0" style="animation-name:k25"><rect x="1004" y="360" width="52" height="44" rx="8" fill="#17141F" stroke="#5E5873" stroke-width="2"/><text x="1030.0" y="388" font-size="15" font-weight="600" fill="#9C95AE" text-anchor="middle">G</text></g>
+<g opacity="0" class="o0" style="animation-name:k26"><rect x="1004" y="360" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="1030.0" y="388" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">G</text></g>
 <text x="28" y="504" font-size="16" font-weight="600" fill="#ECE8F4">Reaches the screen</text>
 <text x="28" y="524" font-size="13" fill="#9C95AE">60 Hz, every frame distinct</text>
-<rect x="573.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="599.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">A</text>
-<rect x="631.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/>
-<text x="657.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">AB</text>
-<rect x="689.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="715.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">B</text>
-<rect x="747.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/>
-<text x="773.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">BC</text>
-<rect x="805.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="831.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">C</text>
-<rect x="863.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/>
-<text x="889.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">CD</text>
-<rect x="921.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="947.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">D</text>
-<rect x="979.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/>
-<text x="1005.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">DE</text>
-<rect x="1037.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="1063.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">E</text>
-<rect x="1095.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/>
-<text x="1121.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">EF</text>
-<rect x="1153.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
-<text x="1179.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">F</text>
-<rect x="1211.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/>
-<text x="1237.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">FG</text>
+<g class="o0" style="animation-name:k27"><rect x="573.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="599.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">A</text></g>
+<g class="o0" style="animation-name:k28"><rect x="631.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/><text x="657.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">AB</text></g>
+<g class="o0" style="animation-name:k29"><rect x="689.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="715.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">B</text></g>
+<g class="o0" style="animation-name:k30"><rect x="747.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/><text x="773.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">BC</text></g>
+<g class="o0" style="animation-name:k31"><rect x="805.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="831.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">C</text></g>
+<g class="o0" style="animation-name:k32"><rect x="863.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/><text x="889.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">CD</text></g>
+<g class="o0" style="animation-name:k33"><rect x="921.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="947.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">D</text></g>
+<g class="o0" style="animation-name:k34"><rect x="979.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/><text x="1005.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">DE</text></g>
+<g class="o0" style="animation-name:k35"><rect x="1037.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="1063.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">E</text></g>
+<g class="o0" style="animation-name:k36"><rect x="1095.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/><text x="1121.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">EF</text></g>
+<g class="o0" style="animation-name:k37"><rect x="1153.6399999999999" y="484" width="52" height="44" rx="8" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/><text x="1179.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">F</text></g>
+<g class="o0" style="animation-name:k38"><rect x="1211.6399999999999" y="484" width="52" height="44" rx="8" fill="#16A6C8" stroke="#16A6C8" stroke-width="0"/><text x="1237.6399999999999" y="512" font-size="15" font-weight="600" fill="#ECE8F4" text-anchor="middle">FG</text></g>
+<g style="animation-name:k39">
 <path d="M276.0,410 L276.0,447 L599.6399999999999,447 L599.6399999999999,480" fill="none" stroke="#9C95AE" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
 <rect x="297.81999999999994" y="434" width="280" height="26" rx="13" fill="#0E0C15"/>
 <text x="437.81999999999994" y="452" font-size="14" fill="#ECE8F4" text-anchor="middle">93 ms arrival to glass (108 with reserve)</text>
+</g>
+<line x1="247" y1="352" x2="247" y2="538" stroke="#ECE8F4" stroke-width="1.5" opacity="0" style="animation-name:k40;animation-timing-function:linear"/>
+</g>
+<text x="1572" y="386" font-size="13" fill="#9C95AE" text-anchor="end">Animation slowed 20x</text>
 <rect x="250" y="588" width="18" height="18" rx="4" fill="#EE4E9B" stroke="#EE4E9B" stroke-width="0"/>
 <text x="278" y="602" font-size="14" fill="#9C95AE">Real frame</text>
 <rect x="398" y="588" width="18" height="18" rx="4" fill="#17141F" stroke="#5E5873" stroke-width="2"/>
