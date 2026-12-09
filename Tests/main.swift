@@ -127,8 +127,10 @@ do {
     // (duplicate and exact repeat). The last four new frames are: the one that opens the game's interval (on
     // time), the one that arrives after it (late, gets two), the one that opens the card's interval and the
     // one that arrives after it.
-    let series: [Double] = Array(repeating: [900_000.0, 21_000.0], count: 20).flatMap { $0 }
-        + [900_000, 21_000, 21_500] + [900_000, 21_000] + [900_000, 21_000, 0] + [900_000, 21_000]
+    // Built in steps: one long `+` chain is too slow for the type checker on CI runners.
+    var series: [Double] = Array(repeating: [900_000.0, 21_000.0], count: 20).flatMap { $0 }
+    let tail: [[Double]] = [[900_000, 21_000, 21_500], [900_000, 21_000], [900_000, 21_000, 0], [900_000, 21_000]]
+    for part in tail { series.append(contentsOf: part) }
     for change in series {
         let reading = cadence.read(change)
         if reading.isGameAt30, reading.isNewFrame { generated.append(reading.generatedFrameCount) }
