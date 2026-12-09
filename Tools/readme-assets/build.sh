@@ -1,14 +1,46 @@
 #!/bin/zsh
 # Regenerates every image in docs/assets from the repository: the real recordings in Tests/data and a fresh run of
-# Tools/interpolation-demo. The Python environment lives in $TMPDIR, never in the repo.
+# Tools/interpolation-demo, on the synthetic scene or on a real clip. The Python environment lives in $TMPDIR,
+# never in the repo.
 #
-#   Tools/readme-assets/build.sh
+#   Tools/readme-assets/build.sh                                  # Synthetic scene
+#   Tools/readme-assets/build.sh --clip clip.mov --start 12       # Real footage: a Tools/record-clip.sh recording
+#                                                                 # or a downloaded 30 fps video
 #
-# Writes docs/assets/{hero-30-vs-60.gif, generated-frame.png, cadence.png, pipeline.svg, latency.svg}.
+#   --clip FILE       Builds the hero GIF and the generated-frame still from this clip (a 60 fps capture card
+#                     recording or a 30 fps video), and adds gameplay-60.webp (the 60 fps output alone)
+#   --start S         Where the footage starts in the clip, in seconds (default: 0)
+#   --frame N         Output frame (output60 number) of the generated frame in the still (default: picked by motion)
+#   --zoom X,Y,W,H    Zoom region of the still, in 1920x1080 pixels (default: where the real frames differ most)
+#   --caption TEXT    What the footage is, for the captions (default: real gameplay through the capture card for a
+#                     60 fps clip, a 30 fps video otherwise)
+#   --no-timing       Leaves the measured interpolation time out of the captions (use it when the Mac was busy:
+#                     other load inflates the time, and the caption would mislead)
+#   --out DIR         Where to write the images (default: docs/assets)
+#
+# Writes hero-30-vs-60.gif, generated-frame.png (generated-frame-synthetic.png for the synthetic scene), cadence.png, pipeline.svg, latency.svg, and with --clip also
+# gameplay-60.webp. The animations are kept under 9.5 MB, which GitHub renders comfortably: when one comes out
+# larger, it is rebuilt with fewer colours or a lower quality, then fewer frames or a smaller width.
 # Requires macOS 26 or later on Apple Silicon (for the demo), python3 and ffmpeg.
 set -euo pipefail
 here="${0:A:h}"
 assets="${here:h:h}/docs/assets"
+clip="" start=0 still_options=()
+while (( $# )); do
+    case "$1" in
+        --clip) clip="${2:A}"; shift ;;
+        --start) start="$2"; shift ;;
+        --frame) still_options+=(--frame "$2"); shift ;;
+        --zoom) still_options+=(--zoom "$2"); shift ;;
+        --caption) export README_SOURCE_CAPTION="$2"; shift ;;
+        --no-timing) export README_NO_TIMING=1 ;;
+        --out) assets="${2:A}"; shift ;;
+        -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) echo "Unknown argument: $1. Use --help." >&2; exit 2 ;;
+    esac
+    shift
+done
+export README_ASSETS_DIR="$assets"
 scratch="$(mktemp -d "${TMPDIR:-/tmp}/readme-assets.XXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
 
@@ -21,15 +53,34 @@ export PYTHONDONTWRITEBYTECODE=1
 python="$venv/bin/python"
 mkdir -p "$assets"
 
-echo "Rendering the interpolation demo (121 source frames, 241 output frames)..."
-"$here/../interpolation-demo/run.sh" --out "$scratch/demo" --frames 121
+if [[ -n "$clip" ]]; then
+    # 4.5 s covers the hero (2.5 s of footage at half speed) and gameplay-60.webp (4 s).
+    echo "Running the interpolation demo on $clip from $start s..."
+    "$here/../interpolation-demo/run.sh" --input "$clip" --start "$start" --duration 4.5 --out "$scratch/demo"
+else
+    echo "Rendering the interpolation demo (121 source frames, 241 output frames)..."
+    "$here/../interpolation-demo/run.sh" --out "$scratch/demo" --frames 121
+fi
 
 echo "Hero GIF..."
-"$python" "$here/hero_bg.py" "$scratch/hero_bg.png"
-"$here/hero.sh" "$scratch/demo" "$scratch/hero_bg.png" 150 192 5 "$assets/hero-30-vs-60.gif"
+"$python" "$here/hero_bg.py" "$scratch/hero_bg.png" "$scratch/demo"
+hero="$assets/hero-30-vs-60.gif"
+# Settings, from best to smallest: frames (30 per second of GIF, at half speed), colours, Bayer dither scale.
+for setting in "150 192 5" "150 128 4" "150 96 4" "150 64 3" "120 64 3" "90 64 3" "90 48 2"; do
+    "$here/hero.sh" "$scratch/demo" "$scratch/hero_bg.png" ${=setting} "$hero"
+    size=$(stat -f %z "$hero")
+    printf '  %s with [%s]: %.1f MB\n' "${hero:t}" "$setting" "$(( size / 1e6 ))"
+    (( size <= 9500000 )) && break
+done
+(( size <= 9500000 )) || echo "Warning: ${hero:t} is still above 9.5 MB with the last setting." >&2
+
+if [[ -n "$clip" ]]; then
+    echo "Gameplay animation..."
+    "$python" "$here/gameplay.py" "$scratch/demo"
+fi
 
 echo "Charts and diagrams..."
-"$python" "$here/still.py" "$scratch/demo"
+"$python" "$here/still.py" "$scratch/demo" "${still_options[@]}"
 "$python" "$here/cadence.py"
 "$python" "$here/pipeline.py"
 "$python" "$here/latency.py"
