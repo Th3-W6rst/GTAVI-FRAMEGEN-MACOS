@@ -121,12 +121,12 @@ A game frame enters the queue together with its generated frames, for example `[
 
 Key D toggles between two ways of synchronising with the display:
 
-| Path | Mechanism | Measured draw-to-glass |
-| --- | --- | --- |
-| Metal (default) | `CAMetalDisplayLink` with `preferredFrameLatency = 1`: the system hands over a drawable on every refresh, with a scheduled presentation time. | 49 ms (three refreshes), steady. |
-| Simple | `CADisplayLink` plus `nextDrawable()`: the app is told about the refresh, fetches a drawable and presents immediately. | 33 ms at first, then 50 ms once the window had been hidden and shown again. Unexplained. |
+| Path | Mechanism |
+| --- | --- |
+| Metal (default) | `CAMetalDisplayLink` with `preferredFrameLatency = 1`: the system hands over a drawable on every refresh, with a scheduled presentation time. |
+| Simple | `CADisplayLink` plus `nextDrawable()`: the app is told about the refresh, fetches a drawable and presents immediately. |
 
-The reason for the difference is not known. The leading suspect is window compositing versus direct scan-out, with the window server at roughly 20% CPU the whole time.
+The measured draw-to-screen delay of each path, and the gap between them that is still unexplained, are in [MEASUREMENTS.md](MEASUREMENTS.md#draw-path-comparison).
 
 ## Measuring change between frames
 
@@ -237,7 +237,7 @@ Excess is trimmed: a mean more than 1.75 above expected, or a mean more than 0.7
 
 Key E toggles the refill, so its effect can be compared with it off.
 
-Measured effect, with S and E on: 0 repeated images in 325 s while the card repeated 12.6 times per minute. Before the refill existed, 4.2 to 4.7 images per minute were repeated.
+Measured effect, with S and E on: see [Reserve and refill results](MEASUREMENTS.md#reserve-and-refill-results).
 
 ## Fast-motion cutoff
 
