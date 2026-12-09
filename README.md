@@ -10,9 +10,7 @@
 
 ![GTA VI at 30 fps on the left and at 60 fps with FrameGen's generated frames on the right, driving on a highway](docs/assets/hero-30-vs-60.gif)
 
-<sub>Real GTA VI footage through FrameGen, at half speed so the difference survives a GIF. GTA VI © Rockstar Games.</sub>
-
-**60 fps** at 1080p · **~12 ms** per generated frame on an M4 · **93 ms** from frame arrival to screen · **MetalFX** upscaling to 4K
+**60 fps** at 1080p · **~12 ms** per generated frame on an M4 · **93 ms** from frame arrival to screen · **MetalFX** to 4K
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Latency](#latency) · [Limitations](#limitations) · [FAQ](#faq) · [Docs](docs/)
 
