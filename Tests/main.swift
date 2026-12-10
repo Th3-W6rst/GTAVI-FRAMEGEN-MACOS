@@ -1,5 +1,6 @@
 // Tests for the cadence and the display queue reserve. Run with ./test.sh from the project folder.
 
+import CoreVideo
 import Foundation
 
 var failures = 0
@@ -321,6 +322,48 @@ do {
     var hidden = 0
     for frame in series where !isShown(cadence.read(frame.change)) && frame.isNew { hidden += 1 }
     check(hidden == 0, "Busy scene that calms down: no new frame is hidden (\(hidden))")
+}
+
+do {
+    // The generator's fault in a camera turn: a green strip along the top edge of the generated frame, over
+    // grey asphalt. Real green content (a lawn that is in both real frames) must stay as it is.
+    func frame(chroma: (_ x: Int, _ y: Int) -> (UInt8, UInt8)) -> CVPixelBuffer {
+        var buffer: CVPixelBuffer?
+        CVPixelBufferCreate(nil, 1920, 1080, kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange, nil, &buffer)
+        let made = buffer!
+        CVPixelBufferLockBaseAddress(made, [])
+        let luma = CVPixelBufferGetBaseAddressOfPlane(made, 0)!
+        memset(luma, 90, CVPixelBufferGetBytesPerRowOfPlane(made, 0) * 1080)
+        let bytes = CVPixelBufferGetBaseAddressOfPlane(made, 1)!.assumingMemoryBound(to: UInt8.self)
+        let stride = CVPixelBufferGetBytesPerRowOfPlane(made, 1)
+        for y in 0..<540 {
+            for x in 0..<960 {
+                let (cb, cr) = chroma(x, y)
+                bytes[y * stride + x * 2] = cb
+                bytes[y * stride + x * 2 + 1] = cr
+            }
+        }
+        CVPixelBufferUnlockBaseAddress(made, [])
+        return made
+    }
+    func chroma(of frame: CVPixelBuffer, x: Int, y: Int) -> (Int, Int) {
+        CVPixelBufferLockBaseAddress(frame, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(frame, .readOnly) }
+        let bytes = CVPixelBufferGetBaseAddressOfPlane(frame, 1)!.assumingMemoryBound(to: UInt8.self)
+        let stride = CVPixelBufferGetBytesPerRowOfPlane(frame, 1)
+        return (Int(bytes[y * stride + x * 2]), Int(bytes[y * stride + x * 2 + 1]))
+    }
+    // Grey everywhere, with a lawn on the left third of the picture.
+    let scene: (Int, Int) -> (UInt8, UInt8) = { x, _ in x < 320 ? (108, 118) : (128, 128) }
+    let previous = frame(chroma: scene), current = frame(chroma: scene)
+    let generated = frame { x, y in y < 12 && x >= 400 ? (70, 60) : scene(x, y) }
+    let repaired = BorderRepair.repair(generated, between: previous, and: current)
+    let strip = chroma(of: generated, x: 700, y: 5), lawn = chroma(of: generated, x: 100, y: 5)
+    let middle = chroma(of: generated, x: 480, y: 270)
+    check(repaired > 0 && strip == (128, 128), "Green strip on the top edge of a generated frame goes back to the real colour (\(strip), \(repaired) blocks)")
+    check(lawn == (108, 118) && middle == (128, 128), "Real green near the edge and the middle of the picture are left alone (\(lawn), \(middle))")
+    let clean = frame(chroma: scene)
+    check(BorderRepair.repair(clean, between: previous, and: current) == 0, "A generated frame without the fault is not touched")
 }
 
 print(failures == 0 ? "All tests passed." : "\(failures) test(s) failed.")

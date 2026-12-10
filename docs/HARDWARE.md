@@ -120,7 +120,7 @@ The capture card repeats a frame and later skips one. A reserve absorbs this at 
 
 ### Smeared or washed-out frames in fast camera turns
 
-Frames over the fast-motion limit are not generated, but the limit is an estimate. Lower it with `motion=7000` or `motion=6000` through the command file. Some artefacts, such as a jagged edge along a wall, come from Apple's interpolator and cannot be fixed.
+The green tint on the picture's edges in camera turns is corrected by the app. If turns still look smeared, lower the motion limit with `motion=8000` through the command file: frames above it are not generated, at the price of the turn playing at 30 fps. To see what the generator produced, start the app with `--dump-frames <directory>`: it saves the real and generated frames of fast motion as JPEG. Some artefacts, such as a jagged edge along a wall, come from Apple's interpolator and cannot be fixed.
 
 ### The picture looks like 30 fps
 

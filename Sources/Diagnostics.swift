@@ -72,6 +72,8 @@ struct Stats {
     var worstSharpnessMotion = 0.0
     /// Game frames left without a generated frame because the motion was too large for the generator.
     var tooFast = 0
+    /// Blocks of the generated frames whose colour `BorderRepair` corrected.
+    var repairedBlocks = 0
 }
 
 extension AppController {
@@ -103,6 +105,7 @@ extension AppController {
         }
         stats.blurred += partial.blurred
         stats.tooFast += partial.tooFast
+        stats.repairedBlocks += partial.repairedBlocks
         if partial.worstSharpness < stats.worstSharpness {
             stats.worstSharpness = partial.worstSharpness
             stats.worstSharpnessMotion = partial.worstSharpnessMotion
@@ -122,7 +125,7 @@ extension AppController {
         updatePanel(s, averageGeneration: averageGeneration)
     }
 
-    /// Runs and deletes the command file: each word is a key, `draw=N`, `sharpness=X` or `motion=X`.
+    /// Runs and deletes the command file: each word is a key, `draw=N`, `sharpness=X`, `motion=X` or `dump`.
     func runCommandFile(_ path: String) {
         guard let text = try? String(contentsOfFile: path, encoding: .utf8) else { return }
         try? FileManager.default.removeItem(atPath: path)
@@ -133,6 +136,8 @@ extension AppController {
                 sharpnessLimit = limit
             } else if command.hasPrefix("motion="), let limit = Double(command.dropFirst(7)) {
                 motionLimit = limit
+            } else if command == "dump" {
+                deliveryQueue.async { FrameDump.shared?.restart() }
             } else if command != "q" {
                 _ = runCommand(command)
             }
@@ -160,6 +165,7 @@ extension AppController {
             "Latency in ms: capture \(s.captureLatency.averageText), queue \(s.queueLatency.averageText), draw→screen \(s.drawLatency.averageText), arrival→screen \(s.totalLatency.averageText) (worst \(s.totalLatency.worstText))",
             "Generated sharpness by band (<0.3 to ≥0.9): \(s.generatedSharpnessBands.map(String.init).joined(separator: " ")), worst \(worstSharpness) with motion \(Int(s.worstSharpnessMotion)), limit \(String(format: "%.2f", sharpnessLimit)), blurred \(s.blurred)",
             "Too fast to generate: \(s.tooFast), limit \(Int(motionLimit))",
+            "Edge blocks repaired: \(s.repairedBlocks)",
             "Off beat: back-to-back \(s.backToBackPresentations), with gap \(s.gappedPresentations)",
             "Generation \(String(format: "%.1f", averageGeneration)) ms",
             renderer?.summary ?? "No Metal",

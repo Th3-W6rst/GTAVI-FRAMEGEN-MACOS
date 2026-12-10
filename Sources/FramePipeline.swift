@@ -66,6 +66,10 @@ extension AppController {
                                 break
                             }
                         }
+                        // In a camera turn the generator tints the edges green: see BorderRepair.
+                        if motion >= BorderRepair.minimumMotion * BorderRepair.minimumMotion {
+                            partial.repairedBlocks += BorderRepair.repair(generated, between: source, and: frame)
+                        }
                         // Washed-out generated frame: the generator lost track of the motion (fast camera pan).
                         // Better for the display to repeat the previous image for one refresh than to show the blur.
                         let fraction = realSharpness > 0 ? sharpness(of: generated) / realSharpness : 1
@@ -74,6 +78,8 @@ extension AppController {
                             partial.worstSharpness = fraction
                             partial.worstSharpnessMotion = motion.squareRoot()
                         }
+                        FrameDump.shared?.save(previous: source, generated: generated, current: frame, motion: motion,
+                                               sharpness: fraction)
                         if fraction < self.sharpnessLimit {
                             partial.blurred += 1
                             break
@@ -88,6 +94,10 @@ extension AppController {
                     let perFrame = partial.generationTime / Double(max(1, partial.generated + partial.failures))
                     if perFrame > 0.025 { partial.events.append("Generation took \(Int(perFrame * 1000)) ms") }
                 }
+            }
+            if generatedCount == 0, let previous = self.lastNewFrame {
+                FrameDump.shared?.save(previous: previous, generated: nil, current: frame, motion: motion,
+                                       sharpness: nil, note: "not-generated")
             }
             self.lastNewFrame = frame
             self.lastNewFrameLuma = luma

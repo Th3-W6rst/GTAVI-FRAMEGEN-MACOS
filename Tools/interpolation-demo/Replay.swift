@@ -68,11 +68,11 @@ struct ReplayError: Error, CustomStringConvertible {
 }
 
 /// The app's path from a captured frame to the screen, with its default settings: generation on, reserve off,
-/// refill on, sharpness limit 0 (nothing rejected for blur), motion limit 8000. Each step names the app code it
+/// refill on, sharpness limit 0 (nothing rejected for blur), motion limit 12000. Each step names the app code it
 /// mirrors. The display pulls one image per 60 Hz refresh, right after the frame of that refresh is handled.
 final class AppReplay {
-    /// AppController.motionLimit's default.
-    static let motionLimit = 8000.0
+    /// AppController.motionLimit's default; --motion-limit changes it.
+    nonisolated(unsafe) static var motionLimit = 12000.0
     /// FramePipeline: no generation when the mean luma change says the scene cut.
     static let sceneCutLumaChange = 50.0
     /// FramePipeline: a generated frame darker than this fraction of the darker real frame is a black flash.
@@ -184,6 +184,10 @@ final class AppReplay {
                 if darker > AppReplay.darkCheckMinimumLuma, LumaSample(generated).averageLuma < darker * AppReplay.darkFraction {
                     note = "dark generated"
                     break
+                }
+                // FramePipeline: the generator tints the edges green in a camera turn.
+                if motion >= BorderRepair.minimumMotion * BorderRepair.minimumMotion {
+                    BorderRepair.repair(generated, between: source, and: frame)
                 }
                 if isRecorded {
                     timings.milliseconds.append(milliseconds)

@@ -5,5 +5,5 @@ cd "${0:A:h}"
 
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
-swiftc -O -swift-version 5 -target arm64-apple-macos26.0 Sources/Cadence.swift Sources/Reserve.swift Tests/main.swift -o "$out/tests"
+swiftc -O -swift-version 5 -target arm64-apple-macos26.0 Sources/BorderRepair.swift Sources/Cadence.swift Sources/Reserve.swift Tests/main.swift -o "$out/tests"
 "$out/tests"

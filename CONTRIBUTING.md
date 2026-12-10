@@ -9,7 +9,7 @@ You need an Apple Silicon Mac on macOS 26 or later and the Xcode Command Line To
 ```sh
 git clone https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS.git
 cd GTAVI-FRAMEGEN-MACOS
-./test.sh                          # Builds and runs the 31 checks on real capture-card recordings
+./test.sh                          # Builds and runs the 34 checks, most on real capture-card recordings
 ./build.sh                         # Builds and signs build.noindex/FrameGen.app
 SIGN_IDENTITY=- ./build.sh         # Ad-hoc signature, what CI uses (no certificate needed)
 ./build.sh --install --no-build    # Copies the built app to /Applications

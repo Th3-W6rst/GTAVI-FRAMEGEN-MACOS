@@ -158,12 +158,15 @@ The sample is small (18 s of slow play), so a long session should confirm it. Th
 | Sharpness of generated frames relative to real frames | 0.5 to 0.8, median 0.7 |
 | Dependence on motion | Almost none, because the generator removes the card's noise |
 | Sharpness gate | Zero (off). It cannot separate a blurred frame from a normal one. |
-| Frames excluded from generation at motion limit 8000 | About 0.5% (8 per minute) |
+| Frames excluded from generation at motion limit 8000 (the limit until 2026-12-09) | About 0.5% (8 per minute) on average, but most frames of a fast turn |
 | At 7000 | 1.2% |
 | At 6000 | 2.8% |
 | Frames above 8000 in 147 s measured after the change | 0 |
+| Motion in fast third-person camera turns | 8000 to 9400 |
+| Sharpness of generated frames at motion 8000 to 11000, limit raised to 12000 | 0.67 to 0.92 (19 frames) |
+| Border repair cost | About 2 ms per generated frame at motion 2000 or more (generation 12.7 ms calm, 14.1 ms with it) |
 
-Camera turns can still show artefacts: a washed-out generated frame with green bands at the top and bottom during a fast turn viewed from above, and a jagged edge on top of a wall. The second is a limit of Apple's generator and has no workaround. The motion limit is an estimate and should be lowered if smear is still visible.
+In camera turns the generator tints strips along the picture's edges green, where content exists in only one of the two real frames. Frames saved with `--dump-frames` showed that luma is right there and only chroma is wrong, which `BorderRepair` corrects. With that in place the motion limit went from 8000 to 12000: at 8000 most frames of a fast turn had no generated frame, and the turn played at 30 fps. Some artefacts remain, such as a jagged edge on top of a wall and smear in full-screen transitions, and they are limits of Apple's generator.
 
 ## Discarded with measurements
 
@@ -183,7 +186,7 @@ Camera turns can still show artefacts: a washed-out generated frame with green b
 
 ## Test recordings
 
-The four recordings in `Tests/data/` were captured from the card and are used by `./test.sh` (31 checks).
+The four recordings in `Tests/data/` were captured from the card and are used by `./test.sh` (34 checks, 3 of them on synthetic frames for the border repair).
 
 | File | Frames | What it shows |
 | --- | --- | --- |

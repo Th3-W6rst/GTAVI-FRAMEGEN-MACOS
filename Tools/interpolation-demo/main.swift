@@ -43,10 +43,11 @@ struct Options {
             case "--input": input = iterator.next()
             case "--start": start = number(argument)
             case "--duration": duration = number(argument)
+            case "--motion-limit": AppReplay.motionLimit = number(argument)
             case "-h", "--help":
                 print("""
                 Usage: interpolation-demo [--out DIR] [--no-png] [--frames N] [--speed X]
-                       interpolation-demo --input FILE [--start S] [--duration S] [--out DIR] [--no-png]
+                       interpolation-demo --input FILE [--start S] [--duration S] [--motion-limit N] [--out DIR] [--no-png]
                   --out DIR       Output directory (default: \(outputDirectory))
                   --no-png        Only measure; do not write PNG files
                 Synthetic scene (default):
@@ -56,6 +57,7 @@ struct Options {
                   --input FILE    A capture card recording at 60 fps, or a 30 fps video; any size, scaled to 1920x1080
                   --start S       Start of the segment, in seconds (default: 0)
                   --duration S    Length of the segment, in seconds (default: to the end)
+                  --motion-limit N  No generation above this motion, as in the app (default: 12000)
                 """)
                 exit(0)
             default:

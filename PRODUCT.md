@@ -36,7 +36,7 @@ It works from the video signal alone: no game support, mods, motion vectors or d
 
 - **Interpolation:** 1080p at 60 Hz output from a 30 fps source on Apple Silicon, macOS 26 or later.
 - **Delay:** About 93 ms from frame arrival to screen (108 ms with the reserve on). Not yet measured end to end.
-- **Picture:** SDR only, because the card is 8-bit. Generated frames are 0.5 to 0.8 as sharp as real ones. Very fast camera turns are not interpolated.
+- **Picture:** SDR only, because the card is 8-bit. Generated frames are 0.5 to 0.8 as sharp as real ones. Only the very fastest camera turns are not interpolated.
 - **Code:** Native Swift with no third-party dependencies, built with `swiftc`. `Cadence` and `Reserve` are kept free of AppKit and AVFoundation so they stay testable.
 - **Tested hardware:** Only a MacBook Air M4, a MacroSilicon MS2131 capture card, and GTA VI on a PS5.
 - **Undecided:**

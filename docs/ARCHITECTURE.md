@@ -12,6 +12,7 @@ FrameGen shows the picture of a USB capture card full screen and inserts generat
 - [How many frames are generated](#how-many-frames-are-generated)
 - [Reserve and refill](#reserve-and-refill)
 - [Fast-motion cutoff](#fast-motion-cutoff)
+- [Border repair](#border-repair)
 - [Frame generation](#frame-generation)
 - [Drawing, colour and MetalFX](#drawing-colour-and-metalfx)
 - [Diagnostics](#diagnostics)
@@ -77,17 +78,19 @@ flowchart TD
 | File | Role |
 | --- | --- |
 | `Sources/main.swift` | Entry point: starts the app. |
-| `Sources/Arguments.swift` | Command-line options: `--list`, `--mode WxH`, `--diagnostics <file>`. |
+| `Sources/Arguments.swift` | Command-line options: `--list`, `--mode WxH`, `--diagnostics <file>`, `--dump-frames <directory>`. |
 | `Sources/CaptureDevices.swift` | Discovers capture cards, lists their modes, picks the best mode, pairs the card's USB audio input. |
 | `Sources/Cadence.swift` | The `Cadence` type: decides whether the game runs at 30 fps and whether a frame is new or a copy. No dependencies. |
 | `Sources/Reserve.swift` | The `Reserve` type: tracks the spare image in the display queue and asks for a refill or a trim. No dependencies. |
+| `Sources/BorderRepair.swift` | `BorderRepair`: removes the green tint the generator leaves near the picture's edges in a camera turn. |
+| `Sources/FrameDump.swift` | `FrameDump`: with `--dump-frames`, saves the real and generated frames of fast motion as JPEG. |
 | `Sources/FrameAnalysis.swift` | Cheap probes on the luma plane: the 8-pixel sample (`LumaSample`), brightness, and `sharpness(of:)`. |
 | `Sources/FrameInterpolator.swift` | `FrameInterpolator`: wraps `VTFrameProcessor` and produces the in-between frame. |
 | `Sources/Renderer.swift` | `Renderer`: the Metal pipeline with YCbCr to RGB conversion, the MetalFX upscaler and the final copy into the drawable. |
 | Diagnostics and window files | Per-second counters, the log line and command file; the window, key handling, info panel, display link setup and the capture and delivery queues. These are split out of the former single-file app. |
 | `Sources/Info.plist` | Bundle metadata: minimum macOS 26, camera and microphone usage strings, `LSSupportsGameMode`. |
 
-`Cadence` and `Reserve` have no dependencies on AppKit or AVFoundation, which is why `./test.sh` can compile them on their own and run all 31 checks against real recordings.
+`Cadence` and `Reserve` have no dependencies on AppKit or AVFoundation, which is why `./test.sh` can compile them on their own and run all 34 checks, most of them against real recordings. `BorderRepair` only needs CoreVideo and is tested the same way.
 
 ## Threads and queues
 
@@ -241,19 +244,32 @@ Measured effect, with S and E on: see [Reserve and refill results](MEASUREMENTS.
 
 ## Fast-motion cutoff
 
-`motionLimit` is 8000. A new frame whose motion exceeds it is passed through with no generated frame, and the event is counted as "too fast to generate".
+`motionLimit` is 12000. A new frame whose motion exceeds it is passed through with no generated frame, and the event is counted as "too fast to generate".
 
-The reason is the generator, not the game. Apple's interpolator has no motion vectors from the game and estimates motion from the two images. When the camera whips around, displacement between frames exceeds what it can follow, and it returns a washed-out smear, in one captured case with green bands at the top and bottom, and in another with a jagged edge on a wall. The screen is better off repeating the previous image for one refresh than showing the smear.
+The reason is the generator, not the game. Apple's interpolator has no motion vectors from the game and estimates motion from the two images. When the camera whips around, displacement between frames exceeds what it can follow, and it returns a washed-out smear. The screen is better off repeating the previous image for one refresh than showing the smear.
 
-8000 is a first estimate. After the change, none of 147 s of measured frames exceeded it. The share of game frames excluded depends on the limit:
+The limit was 8000 at first. On average that excluded few frames, but they come together: in a fast third-person turn motion runs from 8000 to 9400, so most frames of the turn had no generated frame and the turn played at 30 fps. Much of what looked like smear at those speeds was the green tint on the edges, which is now corrected (see [Border repair](#border-repair)), and generated frames at 8000 to 11000 came out at 0.67 to 0.92 of the real sharpness. Hence 12000.
 
 | Limit | Frames left without a generated frame |
 | --- | --- |
-| 8000 | About 0.5% (about 8 per minute) |
+| 12000 | Only full-screen transitions and the very fastest turns |
+| 8000 | About 0.5% (about 8 per minute), most frames of a fast turn |
 | 7000 | 1.2% |
 | 6000 | 2.8% |
 
 The limit can be changed on the fly with `motion=N` in the command file (see [Diagnostics](#diagnostics)). The refill uses a much stricter limit (motion 900, stored squared in `Reserve.calmMotion`), because the extra frame is built from a generated frame.
+
+## Border repair
+
+In a camera turn, part of the picture near an edge exists in only one of the two real frames: it is entering or leaving the screen. There the generator mixes in samples from outside the picture, which it reads as zero chroma. The result is a green tint in strips along the edges, mostly top and bottom, while luma comes out right.
+
+`BorderRepair` (`Sources/BorderRepair.swift`) corrects the chroma of each generated frame in place:
+
+- It only looks at a band of 96 pixels along each edge, and only when motion is 2000 or more. Below that the strips are a pixel or two deep.
+- Green is the colour with the lowest sum of the two chroma components. For each 8x8-pixel block, the two real frames are searched 64 pixels around the same place for their greenest block.
+- A block of the generated frame with 3 or more samples greener than that (by more than 10 levels) is faulty. It and its neighbours take the chroma the two real frames have at the same place. Chroma has little detail, so over the generated luma this passes unnoticed.
+
+It never invents colour: real content always exists nearby in one of the real frames, so real green, such as a lawn, is left alone. Where the fault lies over real green, part of it stays. The correction costs about 2 ms per generated frame and runs on the delivery queue, right after generation. The log counts the corrected blocks per second.
 
 ## Frame generation
 
@@ -297,6 +313,7 @@ A line holds, in order, the card mode, then these groups. The exact labels are t
 | Delays (ms) | Capture (system timestamp to the app), queue (arrival to draw), draw-to-screen, arrival-to-screen with the worst case. |
 | Sharpness | Histogram of generated-frame sharpness relative to the real frames (below 0.3, then steps of 0.1 up to 0.9 and above), the worst one with its motion, the gate limit, and the blurred count. |
 | Fast motion | Frames left without a generated frame, and the current limit. |
+| Border repair | Blocks of the generated frames whose colour was corrected (see [Border repair](#border-repair)). |
 | Out of step | Images shown glued to the previous one, and images shown after a hole in the refresh sequence. Both stay at zero when drawing is on time. |
 | Generation | Mean generation time per frame. |
 | Image | How the frame is drawn, for example "1920x1080 upscaled to 3840x2160 with MetalFX". |
@@ -329,6 +346,7 @@ With `--diagnostics <file>`, once per second the app looks for `<file>.command`.
 | A key letter such as `s`, `e`, `g`, `r`, `i`, `m` | Same as pressing the key. |
 | `draw=N` | Select the draw path: `0` Metal, `1` simple. |
 | `sharpness=0.6` | Set the sharpness gate: generated frames below that fraction of the real sharpness are not shown. |
+| `dump` | With `--dump-frames`, start another round of saved frames. |
 | `motion=7000` | Set the fast-motion limit. |
 
 ```sh
@@ -339,7 +357,7 @@ This allows settings to be compared during a live session without relaunching th
 
 ## Tests
 
-`./test.sh` compiles `Sources/Cadence.swift`, `Sources/Reserve.swift` and `Tests/main.swift` on their own and runs 31 checks. The inputs are four real recordings from the capture card in `Tests/data/` and synthetic series. Each recording line is the motion of one frame.
+`./test.sh` compiles `Sources/Cadence.swift`, `Sources/Reserve.swift` and `Tests/main.swift` and `Sources/BorderRepair.swift` on their own and runs 34 checks. The inputs are four real recordings from the capture card in `Tests/data/` and synthetic series. Each recording line is the motion of one frame.
 
 | File | Content |
 | --- | --- |

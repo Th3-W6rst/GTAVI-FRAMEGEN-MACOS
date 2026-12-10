@@ -60,10 +60,11 @@ final class AppController: NSObject, NSApplicationDelegate {
     /// real frame's sharpness (it averages out the card's noise), with no tail of blurred frames that a limit
     /// could separate.
     var sharpnessLimit = 0.0
-    /// Motion (square root of the change strength) above which no frame is generated: in a very fast camera
-    /// pan the generator returns a fully blurred image with green bands at the edges (seen in a screenshot on
-    /// 2026-12-09). 8000 leaves out 0.5% of the game's frames, 8 per minute; it is a first guess.
-    var motionLimit = 8000.0
+    /// Motion (square root of the change strength) above which no frame is generated. It was 8000 while the
+    /// generator's green edges in camera turns went uncorrected; in turns that left most frames without a
+    /// generated one, and the turn fell to 30 fps. With `BorderRepair`, generated frames looked good up to
+    /// 11000 in play (2026-12-09), and a few artefacts in a turn were preferred to the stutter.
+    var motionLimit = 12000.0
     /// Frames waiting in the delivery queue. Protected by `lock`.
     var pendingDeliveries = 0
 

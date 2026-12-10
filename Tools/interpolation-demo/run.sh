@@ -15,7 +15,7 @@ here="${0:A:h}"
 sources="${here:h:h}/Sources"
 binary="${TMPDIR:-/tmp}/interpolation-demo"
 swiftc -O -swift-version 5 -target arm64-apple-macos26.0 "$here"/*.swift \
-    "$sources/Cadence.swift" "$sources/FrameAnalysis.swift" "$sources/FrameInterpolator.swift" "$sources/Reserve.swift" \
+    "$sources/BorderRepair.swift" "$sources/Cadence.swift" "$sources/FrameAnalysis.swift" "$sources/FrameInterpolator.swift" "$sources/Reserve.swift" \
     -o "$binary"
 [[ "${1:-}" == "--build-only" ]] && exit 0
 

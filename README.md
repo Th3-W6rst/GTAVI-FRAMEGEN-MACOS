@@ -72,7 +72,7 @@ A 30 fps game reaches the Mac as a 60 Hz signal with every frame sent twice, and
 ![The pipeline: frames arrive from the card, duplicates are dropped and generated frames take their place on the way to the screen](docs/assets/pipeline.svg)
 
 - **Classify:** The capture queue measures how much each frame changed against the card's own noise floor, and decides whether it is new or a copy. Menus at 60 fps and still images pass through untouched.
-- **Interpolate:** A separate queue asks VideoToolbox for the frame in between, in about 12 ms. When the game itself drops below 30 fps, it generates two. Very fast camera turns are left alone, because the generator would return a smear.
+- **Interpolate:** A separate queue asks VideoToolbox for the frame in between, in about 12 ms. When the game itself drops below 30 fps, it generates two. The green tint the generator leaves on the picture's edges in camera turns is corrected. The very fastest turns are left alone, because the generator would return a smear.
 - **Draw and upscale:** A display-link thread draws exactly one image per refresh, and MetalFX upscales the 1080p frame to the screen's real resolution when the screen is wider and taller than the video.
 - **Recover:** An optional reserve and a refill keep the screen fed when the card repeats a frame.
 
@@ -158,7 +158,7 @@ The format is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#diagnostics).
 
 FrameGen has been tested on one setup so far. If you run it on another Mac, capture card or game, a [hardware report](https://github.com/Th3-W6rst/GTAVI-FRAMEGEN-MACOS/issues/new?template=hardware_report.yml) is the most useful thing you can send, whether it works or not.
 
-Issues and pull requests are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) has the layout and the rules. Run `./test.sh` first (31 checks against real capture-card recordings), attach the diagnostics log from before and after when a change affects delay or classification, and update the docs in the same change. Every image here is rebuilt by `Tools/readme-assets/build.sh`.
+Issues and pull requests are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) has the layout and the rules. Run `./test.sh` first (34 checks, most of them against real capture-card recordings), attach the diagnostics log from before and after when a change affects delay or classification, and update the docs in the same change. Every image here is rebuilt by `Tools/readme-assets/build.sh`.
 
 ## Credits and license
 
